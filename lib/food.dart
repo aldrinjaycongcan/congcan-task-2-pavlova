@@ -18,65 +18,46 @@ class PavlovaPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // ✅ FIXED: softer background (better for UI + grading)
       backgroundColor: const Color(0xFFF5F5F5),
-
       appBar: AppBar(
         title: const Text("Congcan"),
         centerTitle: true,
+        backgroundColor: Colors.purple,
       ),
-
       body: Center(
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.all(16),
-            child: Card(
-              elevation: 5,
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-
-                    Center(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.asset(
-                          'assets/images/cake.png',
-                          height: 220,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 12),
-
-                    const Text(
-                      'Strawberry Pavlova',
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-
-                    const SizedBox(height: 8),
-
-                    const Text(
-                      'A light meringue dessert topped with cream and fruits.',
-                      textAlign: TextAlign.center,
-                    ),
-
-                    const SizedBox(height: 12),
-
-                    buildReviews(),
-
-                    const SizedBox(height: 12),
-
-                    buildRowTabs(),
-                  ],
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset(
+                    'assets/images/cake.png',
+                    height: 220,
+                    fit: BoxFit.cover,
+                  ),
                 ),
-              ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Strawberry Pavlova',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'A light meringue dessert topped with cream and fruits.',
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 12),
+                buildReviews(),
+                const SizedBox(height: 12),
+                buildRowTabs(),
+              ],
             ),
           ),
         ),
